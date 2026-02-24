@@ -1,5 +1,7 @@
 
-function RecipieCard({title,image,difficulty,prep}) {
+import Link from "next/link"
+
+function RecipieCard({title,image,difficulty,prep,id}) {
     return(
 
         <div className="w-72 bg-white rounded-lg shadow-lg overflow-hidden">
@@ -29,9 +31,11 @@ function RecipieCard({title,image,difficulty,prep}) {
       </div>
     </div>
 
-    <button className="bg-amber-500 text-white py-2 rounded-md hover:bg-amber-600 transition">
+     <Link href={`recipies/${id}`}>
+    <button className="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition">
       See Recepie
     </button>
+    </Link>
 
   </div>
 

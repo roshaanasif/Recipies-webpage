@@ -3,6 +3,7 @@
 
 import Navbar from "./components/Navbar"
 import Footer from "./components/footer"
+import Link from "next/link";
 import gettingRecipie from "./feartures/recipiesThunk";
 import RecipieCard from "./components/ui/recipieCard"
 import { useDispatch, useSelector } from "react-redux";
@@ -33,11 +34,10 @@ export default function Main() {
           <RecipieCard
             key={item.id}      
             title={item.name} 
+            id={item.id}
             image={item.image}
             difficulty={item.difficulty}
             prep={item.prepTimeMinutes}
-
-            // description={item.description}
           />
         ))}
     </div>
