@@ -1,7 +1,8 @@
-
+"use client";
 import Link from "next/link"
 
-function RecipieCard({title,image,difficulty,prep,id}) {
+
+function RecipieCard({title,image,difficulty,prep,slug}) {
     return(
 
         <div className="w-72 bg-white rounded-lg shadow-lg overflow-hidden">
@@ -31,7 +32,13 @@ function RecipieCard({title,image,difficulty,prep,id}) {
       </div>
     </div>
 
-     <Link href={`recipies/${id}`}>
+    {/* <Link href={`recipies/${id}`}>
+    <button className="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition">
+      See Recepie
+    </button> 
+    </Link>  */}
+
+     <Link href={`recipies/${slug}`}>
     <button className="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition">
       See Recepie
     </button>

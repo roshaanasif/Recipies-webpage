@@ -1,11 +1,28 @@
 "use client";
+
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+
 export default function RecipeDetailPage() {
-  const { id } = useParams();  
+  // const { id } = useParams();  
+  
+  const { slug } = useParams();  
+
+  console.log("id "+slug);
+  const  id  = slug.split("-")[0];
   const [recipe, setRecipe] = useState(null);
+
+  // routing by id
+  
+  // useEffect(() => {
+  //   axios.get(`https://dummyjson.com/recipes/${id}`) 
+  //     .then(res => setRecipe(res.data))
+  //     .catch(err => console.error(err));
+  // }, [id]);
+
+  // routing by slug
 
   useEffect(() => {
     axios.get(`https://dummyjson.com/recipes/${id}`) 
@@ -13,14 +30,20 @@ export default function RecipeDetailPage() {
       .catch(err => console.error(err));
   }, [id]);
 
-  if (!recipe) return <p>Loading...</p>;
+ if (!recipe) {
+  return (
+    <h3 className="text-amber-400 text-3xl flex justify-center mt-80 font-bold">
+      Loading Recipe...
+    </h3>
+  );
+}
 
   return (
     <div className="p-6 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-4">{recipe.name}</h1>
       <img src={recipe.image} alt={recipe.name} className="w-full h-80 object-cover mb-4" />
 
-      <div className="w-full h-58">
+      <div className="w-full">
       <h1 className="text-2xl font-bold ">Ingredients:</h1>
       {
         recipe.ingredients.map((item ,index)=>{
@@ -31,8 +54,9 @@ export default function RecipeDetailPage() {
       }
       </div>
 
-      <div className="w-full h-58 mt-8">
+      <div className="w-full mt-8">
       <h1 className="text-2xl font-bold ">Instructions:</h1>
+
       {
         recipe.instructions.map((item,index)=>{
           return(
@@ -43,11 +67,14 @@ export default function RecipeDetailPage() {
           )
         })
       }
+
       </div>
 
 
 
-       <div className="flex flex-wrap gap-2 ">
+
+
+       <div className="flex flex-wrap mt-5 gap-2 ">
          <h1 className="text-2xl font-bold ">Tags:</h1>
         {recipe.tags.map((item) => (
           <span
